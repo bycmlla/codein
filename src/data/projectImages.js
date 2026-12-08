@@ -4,13 +4,13 @@
  *
  * `files` é o resultado de um import.meta.glob (caminho → URL) e `base` o prefixo
  * da pasta otimizada. A capa ("capa") vem primeiro; as demais seguem em ordem
- * numérica natural (img2 antes de img10).
+ * numérica natural (img2 antes de img10). `coverName` permite indicar outra capa.
  */
 
 /** Ordenação natural: compara trechos numéricos como números ("img2" < "img10"). */
 const collator = new Intl.Collator('pt-BR', { numeric: true, sensitivity: 'base' })
 
-export function collectImages(files, base, folder) {
+export function collectImages(files, base, folder, coverName = 'capa') {
   const prefix = `${base}${folder}/`
   const byName = new Map()
 
@@ -29,7 +29,7 @@ export function collectImages(files, base, folder) {
     .filter((img) => img.full)
     .map((img) => ({ ...img, thumb: img.thumb ?? img.full }))
 
-  const cover = all.find((img) => img.name.toLowerCase() === 'capa') ?? null
+  const cover = all.find((img) => img.name.toLowerCase() === coverName.toLowerCase()) ?? null
   const gallery = all
     .filter((img) => img !== cover)
     .sort((a, b) => collator.compare(a.name, b.name))

@@ -36,6 +36,16 @@ export default function SiteProjectPage({ project }) {
             {project.name}
           </h1>
           {project.description && <p className="sp-intro">{project.description}</p>}
+          {project.url && (
+            <a
+              className="btn btn-outline pp-visit"
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visitar site <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </header>
 
         {/* a key reinicia a galeria (imagem atual, zoom) ao trocar de projeto */}
