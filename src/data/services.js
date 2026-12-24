@@ -1,5 +1,5 @@
 /*
- * Serviços da CodeIn — um card na home e uma página para cada um.
+ * Serviços da Vexo — um card na home e uma página para cada um.
  * `summary` aparece no card e como introdução da página;
  * `items` lista o detalhamento do serviço na página.
  */
@@ -11,7 +11,7 @@ export const services = [
     title: 'Desenvolvimento de Sites',
     summary:
       'Criamos sites institucionais, landing pages e portais com design moderno, navegação intuitiva, alto desempenho e otimização para mecanismos de busca (SEO).',
-    seoTitle: 'Desenvolvimento de Sites | CodeIn Tecnologia',
+    seoTitle: 'Desenvolvimento de Sites | Vexo Tecnologia',
     seoDescription:
       'Sites institucionais, landing pages e portais com design moderno, navegação intuitiva, alto desempenho e otimização para SEO.',
     items: [
@@ -29,7 +29,7 @@ export const services = [
     title: 'Sistemas Sob Medida',
     summary:
       'Desenvolvemos sistemas personalizados e ERPs para facilitar a gestão da sua empresa, desde o controle financeiro e estoque até vendas, produção e ordens de serviço.',
-    seoTitle: 'Sistemas e ERPs Sob Medida | CodeIn Tecnologia',
+    seoTitle: 'Sistemas e ERPs Sob Medida | Vexo Tecnologia',
     seoDescription:
       'Sistemas personalizados e ERPs para a gestão da sua empresa: controle financeiro, estoque, vendas, produção e ordens de serviço.',
     items: [
@@ -47,7 +47,7 @@ export const services = [
     title: 'Desenvolvimento de Aplicativos',
     summary:
       'Criamos aplicativos nativos para iOS e Android, desenvolvidos de acordo com as necessidades da sua empresa ou para transformar sua ideia em um produto digital.',
-    seoTitle: 'Desenvolvimento de Aplicativos iOS e Android | CodeIn Tecnologia',
+    seoTitle: 'Desenvolvimento de Aplicativos iOS e Android | Vexo Tecnologia',
     seoDescription:
       'Aplicativos nativos para iOS e Android, feitos para as necessidades da sua empresa ou para transformar sua ideia em um produto digital.',
     items: [
@@ -65,7 +65,7 @@ export const services = [
     title: 'Automações e Integrações',
     summary:
       'Automatizamos tarefas repetitivas e conectamos sistemas, plataformas e APIs para integrar informações, reduzir o trabalho manual e facilitar sua rotina.',
-    seoTitle: 'Automação de Processos e Integração de Sistemas | CodeIn Tecnologia',
+    seoTitle: 'Automação de Processos e Integração de Sistemas | Vexo Tecnologia',
     seoDescription:
       'Automação de tarefas repetitivas e integração de sistemas, plataformas e APIs para reduzir o trabalho manual e evitar retrabalho.',
     items: [
@@ -88,7 +88,7 @@ export const services = [
     title: 'Inteligência Artificial para Empresas',
     summary:
       'Integramos inteligência artificial aos seus sistemas e processos para automatizar atendimentos, analisar informações e facilitar tarefas do dia a dia.',
-    seoTitle: 'Inteligência Artificial para Empresas | CodeIn Tecnologia',
+    seoTitle: 'Inteligência Artificial para Empresas | Vexo Tecnologia',
     seoDescription:
       'Integração de inteligência artificial a sistemas e processos para automatizar atendimentos, analisar informações e apoiar o dia a dia.',
     items: [
@@ -106,7 +106,7 @@ export const services = [
     title: 'Suporte e Infraestrutura de TI',
     summary:
       'Oferecemos suporte técnico, manutenção de computadores, configuração de redes, e-mails corporativos e acompanhamento de TI para sua empresa.',
-    seoTitle: 'Suporte e Infraestrutura de TI | CodeIn Tecnologia',
+    seoTitle: 'Suporte e Infraestrutura de TI | Vexo Tecnologia',
     seoDescription:
       'Suporte técnico e manutenção, redes e conectividade, e-mails e ferramentas corporativas e suporte contínuo de TI para empresas.',
     items: [
@@ -139,7 +139,7 @@ export const services = [
     title: 'Presença e Divulgação Digital',
     summary:
       'Ajudamos sua empresa a ser encontrada na internet, com configuração do Perfil da Empresa no Google e gestão de campanhas de tráfego pago.',
-    seoTitle: 'Presença e Divulgação Digital | CodeIn Tecnologia',
+    seoTitle: 'Presença e Divulgação Digital | Vexo Tecnologia',
     seoDescription:
       'Criação e configuração do Perfil da Empresa no Google (Google Meu Negócio) e gestão de campanhas de tráfego pago.',
     items: [

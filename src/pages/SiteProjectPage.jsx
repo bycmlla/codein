@@ -11,8 +11,8 @@ export default function SiteProjectPage({ project }) {
   const titleRef = useRef(null)
 
   useDocumentMeta(
-    `${project.name} — Desenvolvimento de Sites | CodeIn Tecnologia`,
-    project.description ?? `Conheça o site ${project.name}, desenvolvido pela CodeIn Tecnologia.`,
+    `${project.name} — Desenvolvimento de Sites | Vexo Tecnologia`,
+    project.description ?? `Conheça o site ${project.name}, desenvolvido pela Vexo Tecnologia.`,
   )
 
   useEffect(() => {

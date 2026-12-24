@@ -1,7 +1,7 @@
 import { Link, useDocumentMeta } from '../router.jsx'
 
 export default function NotFound() {
-  useDocumentMeta('Página não encontrada | CodeIn Tecnologia', 'A página que você procura não existe.')
+  useDocumentMeta('Página não encontrada | Vexo Tecnologia', 'A página que você procura não existe.')
 
   return (
     <section className="service-page">

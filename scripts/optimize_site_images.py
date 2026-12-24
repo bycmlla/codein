@@ -3,6 +3,7 @@ Gera versões otimizadas (WebP) das capturas dos projetos do portfólio.
 
   Sites:    src/assets/Sites/**     →  src/assets/sites-web/**
   Sistemas: src/assets/Sistemas/**  →  src/assets/sistemas-web/**
+  Apps:     src/assets/Apps/**      →  src/assets/apps-web/**
 
 Os arquivos originais nunca são alterados. Para cada imagem são gerados:
   <nome>.webp        — versão para visualização ampliada (até 2000px de largura)
@@ -27,6 +28,7 @@ REVIEW_FILE = ROOT / "scripts" / "imagens_em_revisao.json"
 JOBS = [
     (ASSETS / "Sites", ASSETS / "sites-web", False),
     (ASSETS / "Sistemas", ASSETS / "sistemas-web", True),
+    (ASSETS / "Apps", ASSETS / "apps-web", True),
 ]
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 SIZES = {"": (2000, 86), ".thumb": (900, 80)}

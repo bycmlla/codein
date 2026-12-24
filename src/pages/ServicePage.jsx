@@ -4,7 +4,7 @@ import { services, servicePath } from '../data/services.js'
 import ServiceIcon from '../components/ServiceIcon.jsx'
 import './ServicePage.css'
 
-export default function ServicePage({ service }) {
+export default function ServicePage({ service, children }) {
   const titleRef = useRef(null)
   useDocumentMeta(service.seoTitle, service.seoDescription)
 
@@ -53,6 +53,8 @@ export default function ServicePage({ service }) {
             ))}
           </ol>
         </section>
+
+        {children}
 
         <section className="sp-cta" aria-labelledby="sp-cta-title">
           <div>

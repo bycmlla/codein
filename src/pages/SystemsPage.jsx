@@ -122,7 +122,7 @@ export default function SystemsPage({ service }) {
           </h1>
           <p className="sp-intro">
             Cada empresa tem sua própria rotina, e nem sempre um sistema pronto consegue atender a
-            tudo. Na CodeIn, desenvolvemos sistemas personalizados para organizar informações,
+            tudo. Na Vexo, desenvolvemos sistemas personalizados para organizar informações,
             facilitar processos e ajudar você a ter mais controle sobre o seu negócio.
           </p>
           <Link className="btn btn-outline sites-intro-cta" to={SYSTEMS_CONTACT}>
@@ -177,25 +177,7 @@ export default function SystemsPage({ service }) {
           </div>
         </section>
 
-        {/* 3. O que podemos desenvolver */}
-        <section className="sites-section" aria-labelledby="sys-types">
-          <h2 className="sites-h2" id="sys-types">
-            O que podemos desenvolver.
-          </h2>
-          <ol className="sites-types sys-types">
-            {types.map((t, i) => (
-              <li key={t.title} className="sites-type">
-                <span className="sites-num" aria-hidden="true">
-                  {pad(i + 1)}
-                </span>
-                <h3 className="sites-h3">{t.title}</h3>
-                <p className="sites-text">{t.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* 4. Portfólio */}
+        {/* 3. Portfólio */}
         <section
           className="sites-portfolio"
           id="projetos-sistemas"
@@ -242,6 +224,24 @@ export default function SystemsPage({ service }) {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* 4. O que podemos desenvolver */}
+        <section className="sites-section" aria-labelledby="sys-types">
+          <h2 className="sites-h2" id="sys-types">
+            O que podemos desenvolver.
+          </h2>
+          <ol className="sites-types sys-types">
+            {types.map((t, i) => (
+              <li key={t.title} className="sites-type">
+                <span className="sites-num" aria-hidden="true">
+                  {pad(i + 1)}
+                </span>
+                <h3 className="sites-h3">{t.title}</h3>
+                <p className="sites-text">{t.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* 5. Como trabalhamos */}

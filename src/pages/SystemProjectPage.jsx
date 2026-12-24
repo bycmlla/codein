@@ -12,7 +12,7 @@ const BACK_TO_PROJECTS = '/servicos/sistemas#projetos-sistemas'
 export default function SystemProjectPage({ project }) {
   const titleRef = useRef(null)
 
-  useDocumentMeta(`${project.shortName} — Sistemas Sob Medida | CodeIn Tecnologia`, project.summary)
+  useDocumentMeta(`${project.shortName} — Sistemas Sob Medida | Vexo Tecnologia`, project.summary)
 
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true })

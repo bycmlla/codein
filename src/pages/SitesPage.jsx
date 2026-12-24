@@ -119,7 +119,7 @@ export default function SitesPage({ service }) {
           </h2>
           <div className="sites-prose">
             <p>
-              Na CodeIn, cada site é desenvolvido pensando na identidade e nas necessidades de quem
+              Na Vexo, cada site é desenvolvido pensando na identidade e nas necessidades de quem
               está por trás do negócio. Nosso trabalho é criar um espaço na internet que represente
               bem sua empresa, apresente seus produtos ou serviços e facilite o contato com seus
               clientes.
@@ -156,25 +156,7 @@ export default function SitesPage({ service }) {
           </div>
         </section>
 
-        {/* 3. O que podemos desenvolver */}
-        <section className="sites-section" aria-labelledby="sites-types">
-          <h2 className="sites-h2" id="sites-types">
-            O que podemos desenvolver.
-          </h2>
-          <ol className="sites-types">
-            {types.map((t, i) => (
-              <li key={t.title} className="sites-type">
-                <span className="sites-num" aria-hidden="true">
-                  {pad(i + 1)}
-                </span>
-                <h3 className="sites-h3">{t.title}</h3>
-                <p className="sites-text">{t.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* 4. Portfólio */}
+        {/* 3. Portfólio */}
         <section className="sites-portfolio" id="projetos-sites" aria-labelledby="sites-portfolio-title">
           <p className="eyebrow">Portfólio</p>
           <h2 className="sites-portfolio-title" id="sites-portfolio-title">
@@ -216,6 +198,24 @@ export default function SitesPage({ service }) {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* 4. O que podemos desenvolver */}
+        <section className="sites-section" aria-labelledby="sites-types">
+          <h2 className="sites-h2" id="sites-types">
+            O que podemos desenvolver.
+          </h2>
+          <ol className="sites-types">
+            {types.map((t, i) => (
+              <li key={t.title} className="sites-type">
+                <span className="sites-num" aria-hidden="true">
+                  {pad(i + 1)}
+                </span>
+                <h3 className="sites-h3">{t.title}</h3>
+                <p className="sites-text">{t.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* 5. Como trabalhamos */}

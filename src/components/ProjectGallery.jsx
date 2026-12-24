@@ -133,9 +133,18 @@ export default function ProjectGallery({ name, kind, images, hasCover }) {
 
   // mantém a miniatura ativa visível na faixa de miniaturas
   useEffect(() => {
-    thumbsRef.current
-      ?.querySelector('[aria-current="true"]')
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+    const list = thumbsRef.current
+    const selected = list?.querySelector('[aria-current="true"]')
+    if (!selected) return
+
+    const bounds = list.getBoundingClientRect()
+    const thumb = selected.getBoundingClientRect()
+    const offset = thumb.left < bounds.left
+      ? thumb.left - bounds.left
+      : Math.max(0, thumb.right - bounds.right)
+
+    // Rola apenas a faixa, preservando a posição da página ao abrir o projeto.
+    if (offset) list.scrollBy({ left: offset, behavior: 'smooth' })
   }, [current])
 
   const go = useCallback((i) => setCurrent(i), [])

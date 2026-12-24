@@ -6,7 +6,7 @@ export default function Hero() {
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-content">
-          <p className="eyebrow">CodeIn Tecnologia</p>
+          <p className="eyebrow">Vexo Tecnologia</p>
 
           <h1 className="hero-title">
             <span className="hero-title-line">Software feito</span>{' '}

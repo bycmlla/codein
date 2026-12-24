@@ -1,4 +1,45 @@
 const paths = {
+  report: (
+    <>
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+      <path d="M14 3v6h6M8 16v2M12 13v5M16 11v7" />
+    </>
+  ),
+  finance: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="2" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M6 9h.01M18 15h.01M2.5 9A4 4 0 0 0 6.5 5M17.5 19a4 4 0 0 1 4-4" />
+    </>
+  ),
+  spreadsheet: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 8h18M3 14h18M9 8v13M15 8v13" />
+    </>
+  ),
+  repeat: (
+    <>
+      <path d="m16 3 4 4-4 4M20 7H8a4 4 0 0 0-4 4M8 21l-4-4 4-4M4 17h12a4 4 0 0 0 4-4" />
+    </>
+  ),
+  check: (
+    <>
+      <path d="m12 3 8 3v6c0 4-3.5 7-8 9-4.5-2-8-5-8-9V6z" />
+      <path d="m8.5 12 2.5 2.5 4.5-5" />
+    </>
+  ),
+  trend: (
+    <>
+      <path d="M3 4v16h18M6 15l5-5 4 3 6-7M16 6h5v5" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
   // Globo — sites
   globe: (
     <>

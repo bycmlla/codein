@@ -1,0 +1,85 @@
+.site-grid.app-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-card .site-card-media {
+  aspect-ratio: 16 / 9;
+}
+
+.app-card .site-card-media img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.app-card-category {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--primary-light);
+}
+
+.app-card-media-label {
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.app-project-page .pp-thumb {
+  width: 88px;
+  aspect-ratio: 2 / 3;
+}
+
+.app-project-page .pp-other img {
+  object-fit: contain;
+  object-position: center;
+  background: #0b0d12;
+}
+
+.app-demo {
+  margin-top: 72px;
+}
+
+.app-demo-intro {
+  margin-bottom: 24px;
+}
+
+.app-video-frame {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #0b0d12;
+}
+
+.app-video {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  max-height: 78vh;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #000;
+  border-radius: 10px;
+}
+
+.app-video:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .site-grid.app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-demo {
+    margin-top: 56px;
+  }
+
+  .app-video-frame {
+    padding: 12px;
+  }
+}
