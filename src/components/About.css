@@ -1,6 +1,6 @@
 /* Sobre nós — título e texto reaproveitam .services-title e .services-lead (Services.css) */
 .about {
-  padding: 24px 0 48px;
+  padding: var(--section-gap) 0 0;
 }
 
 .about-grid {
@@ -69,10 +69,6 @@
 }
 
 @media (max-width: 960px) {
-  .about {
-    padding: 48px 0 0;
-  }
-
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;

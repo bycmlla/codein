@@ -15,6 +15,13 @@
 
   --container: 1600px;
   --gutter: 24px;
+  --section-gap: 72px; /* espaço entre as seções da home */
+}
+
+@media (max-width: 960px) {
+  :root {
+    --section-gap: 40px;
+  }
 }
 
 *,

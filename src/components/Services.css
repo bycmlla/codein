@@ -1,5 +1,5 @@
 .services {
-  padding: 112px 0 72px;
+  padding: 45px 0 0;
 }
 
 .services-header {
@@ -155,8 +155,14 @@
 }
 
 @media (max-width: 960px) {
+  /* sobe sobre a base da imagem da hero, que já está dissolvida no fundo */
   .services {
-    padding: 32px 0 0;
+    position: relative;
+    margin-top: -10vw;
+  }
+
+  .services-grid {
+    margin-top: 36px;
   }
 
   .services-lead {

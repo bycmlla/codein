@@ -1,7 +1,8 @@
 .hero {
   position: relative;
   overflow: hidden; /* a placa-mãe ocupa o lado direito de ponta a ponta */
-  padding: 88px 0 96px;
+  /* sem respiro embaixo: o espaço até a próxima seção vem de --section-gap */
+  padding: 88px 0 0;
 }
 
 .hero-grid {
@@ -95,8 +96,7 @@
 
 @media (max-width: 960px) {
   .hero {
-    /* sem respiro embaixo: a base da imagem já se dissolve no fundo */
-    padding: 56px 0 0;
+    padding-top: 56px;
   }
 
   .hero-grid {

@@ -8,7 +8,7 @@
 .cpu-stage {
   position: absolute;
   z-index: 0;
-  top: 50%;
+  top: 372px; /* centro do processador na altura do texto */
   right: 0;
   /* o render original ocupa ~57% da largura (escala da referência);
      a extensão da placa à esquerda acrescenta largura sem ampliar o processador */
@@ -38,8 +38,17 @@
     rgba(0, 0, 0, 0.5) 92%,
     transparent 100%
   );
-  -webkit-mask-image: var(--fade-x), var(--fade-y);
-  mask-image: var(--fade-x), var(--fade-y);
+  /* em telas largas a imagem passa da base da hero (276px abaixo do centro);
+     este fade termina antes dela, sem linha na divisa com a próxima seção */
+  --fade-base: linear-gradient(
+    to bottom,
+    #000 calc(50% + 146px),
+    rgba(0, 0, 0, 0.7) calc(50% + 196px),
+    rgba(0, 0, 0, 0.28) calc(50% + 240px),
+    transparent calc(50% + 268px)
+  );
+  -webkit-mask-image: var(--fade-x), var(--fade-y), var(--fade-base);
+  mask-image: var(--fade-x), var(--fade-y), var(--fade-base);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
   animation: cpu-enter 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -60,6 +69,9 @@
     rgba(8, 13, 22, 0.3) 70%,
     transparent 100%
   );
+  /* o tom azul termina suave, sem linha visível na divisa com a próxima seção */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent calc(100% - 4px));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent calc(100% - 4px));
 }
 
 /* Proteção de leitura: escurece suavemente a faixa do texto, sem borda perceptível */
@@ -179,12 +191,6 @@
 
 /* Mobile: a imagem volta para o fluxo, abaixo do texto */
 @media (max-width: 960px) {
-  /* o tom azul termina suave, sem linha visível na divisa com a próxima seção */
-  .hero::before {
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
-  }
-
   .cpu-visual {
     min-height: 0;
     margin: 16px calc(var(--gutter) * -1) 0;

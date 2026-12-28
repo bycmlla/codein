@@ -1,6 +1,6 @@
 /* Título e texto reaproveitam .sites-final-title e .sites-final-text (SitesPage.css) */
 .quote-cta {
-  padding: 24px 0 96px;
+  padding: var(--section-gap) 0;
 }
 
 .quote-cta-box {
@@ -22,12 +22,6 @@
 
 .quote-cta-box .sites-final-text {
   text-wrap: balance;
-}
-
-@media (max-width: 960px) {
-  .quote-cta {
-    padding: 40px 0 56px;
-  }
 }
 
 @media (max-width: 640px) {
