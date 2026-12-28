@@ -11,9 +11,7 @@ export default function Hero() {
 
           <h1 className="hero-title">
             <span className="hero-title-line">Software feito</span>{' '}
-            <span className="hero-title-line">
-              para o <span className="highlight">seu negócio.</span>
-            </span>
+            <span className="hero-title-line">para o seu negócio.</span>
           </h1>
 
           <p className="hero-text">

@@ -25,14 +25,11 @@ jobs:
           node-version: 20
           cache: npm
 
-      - id: pages
-        uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v5
 
       - run: npm ci
 
       - run: npm run build
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       # Fallback de SPA: abrir /servicos/... diretamente carrega o app em vez do 404 do GitHub
       - run: cp dist/index.html dist/404.html

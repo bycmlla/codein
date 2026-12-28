@@ -9,10 +9,10 @@ const listeners = new Set()
 let version = 0
 let lastWasPop = false
 
-// Prefixo onde o site está publicado (ex.: "/codein" no GitHub Pages; vazio em desenvolvimento).
+// Prefixo definido em `base` no vite.config.js (vazio quando o site fica na raiz do domínio).
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '')
 
-/** Acrescenta o prefixo do site a caminhos absolutos internos ("/servicos" → "/codein/servicos"). */
+/** Acrescenta o prefixo do site, se houver, a caminhos absolutos internos ("/servicos"). */
 export function withBase(to) {
   return typeof to === 'string' && to.startsWith('/') && !to.startsWith('//') ? BASE + to : to
 }

@@ -1,10 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// BASE_PATH é definido no deploy do GitHub Pages (ex.: "/codein"); localmente o site fica na raiz.
-const basePath = (process.env.BASE_PATH || '').replace(/\/+$/, '')
-
 export default defineConfig({
-  base: `${basePath}/`,
+  base: '/', // o site fica na raiz do domínio (https://vexotecnologia.site) e do localhost
   plugins: [react()],
 })
