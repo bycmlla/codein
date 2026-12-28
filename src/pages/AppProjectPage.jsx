@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
+import QuoteLink from '../components/QuoteLink.jsx'
 import { appProjects, appProjectPath } from '../data/appProjects.js'
 import ProjectGallery from '../components/ProjectGallery.jsx'
 import './ServicePage.css'
@@ -94,7 +95,7 @@ export default function AppProjectPage({ project }) {
               Conte o que você quer desenvolver e vamos conversar sobre o seu projeto.
             </p>
           </div>
-          <Link className="btn btn-primary" to="/#orcamento">Solicitar orçamento</Link>
+          <QuoteLink className="btn btn-primary">Solicitar orçamento</QuoteLink>
         </section>
 
         {others.length > 0 && (

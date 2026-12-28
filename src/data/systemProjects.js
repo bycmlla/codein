@@ -10,6 +10,7 @@
  * e não são publicadas até serem liberadas.
  */
 import { collectImages } from './projectImages.js'
+import portalGmacVideo from '../assets/Sistemas/Portal GMAC/gmac_video.mp4?url'
 
 const systemProjectList = [
   {
@@ -19,10 +20,9 @@ const systemProjectList = [
     category: 'Sistema de Gestão Industrial',
     summary:
       'Gestão industrial com controle de ordens de serviço, produção, estoque, financeiro e operações.',
+    title: 'Portal GMAC | ERP Industrial Personalizado',
     description: [
-      'Sistema de gestão desenvolvido para a GMAC Metalúrgica, reunindo em uma única plataforma ferramentas para organizar e acompanhar diferentes áreas da empresa.',
-      'O portal permite gerenciar cadastros, ofertas e ordens de serviço, acompanhar a produção e os serviços em andamento, realizar planejamentos e controlar informações financeiras.',
-      'Também conta com recursos para gestão de estoque, cálculos de pesos e medidas, relatórios e acompanhamento das operações, facilitando o acesso às informações e a organização da rotina industrial.',
+      'Desenvolvimento de um sistema ERP web sob medida para a GMAC Metalúrgica, integrando gestão comercial, produção, estoque e finanças. A plataforma permite acompanhar ordens de serviço e etapas de fabricação, monitorar máquinas e operadores, calcular pesos e medidas de materiais, gerenciar propostas comerciais e visualizar indicadores gerenciais em um único ambiente.',
     ],
     features: [
       'Gestão de cadastros',
@@ -35,6 +35,7 @@ const systemProjectList = [
       'Relatórios e indicadores',
       'Planejamento operacional',
     ],
+    video: portalGmacVideo,
   },
   {
     id: 'vexo',
@@ -106,9 +107,3 @@ export const systemProjects = systemProjectList.map((p, i) => ({
 export const findSystemProject = (id) => systemProjects.find((p) => p.id === id)
 
 export const systemProjectPath = (id) => `/servicos/sistemas/${id}`
-
-/*
- * Fluxo de orçamento do site. O parâmetro `servico` identifica a origem do contato,
- * para o formulário de orçamento pré-selecionar "Sistemas Sob Medida".
- */
-export const SYSTEMS_CONTACT = '/?servico=sistemas#orcamento'

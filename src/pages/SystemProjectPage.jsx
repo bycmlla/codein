@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
-import { systemProjects, systemProjectPath, SYSTEMS_CONTACT } from '../data/systemProjects.js'
+import QuoteLink from '../components/QuoteLink.jsx'
+import { systemProjects, systemProjectPath } from '../data/systemProjects.js'
 import ProjectGallery from '../components/ProjectGallery.jsx'
 import './ServicePage.css'
 import './SitesPage.css'
@@ -92,9 +93,9 @@ export default function SystemProjectPage({ project }) {
               desenvolvido para você.
             </p>
           </div>
-          <Link className="btn btn-primary" to={SYSTEMS_CONTACT}>
+          <QuoteLink className="btn btn-primary">
             Solicitar um sistema semelhante
-          </Link>
+          </QuoteLink>
         </section>
 
         {others.length > 0 && (

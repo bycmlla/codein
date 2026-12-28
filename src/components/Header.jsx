@@ -1,4 +1,5 @@
 import Logo from './Logo.jsx'
+import QuoteLink from './QuoteLink.jsx'
 import { Link } from '../router.jsx'
 import './Header.css'
 
@@ -23,9 +24,9 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Link className="btn btn-outline nav-cta" to="/#orcamento">
+          <QuoteLink className="btn btn-outline nav-cta">
             Orçamento
-          </Link>
+          </QuoteLink>
         </nav>
       </div>
     </header>

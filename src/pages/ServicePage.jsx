@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
 import { services, servicePath } from '../data/services.js'
+import QuoteLink from '../components/QuoteLink.jsx'
 import ServiceIcon from '../components/ServiceIcon.jsx'
 import './ServicePage.css'
 
@@ -63,9 +64,9 @@ export default function ServicePage({ service, children }) {
             </h2>
             <p className="sp-cta-text">Conte o que você precisa e vamos conversar sobre o seu projeto.</p>
           </div>
-          <Link className="btn btn-primary" to="/#orcamento">
+          <QuoteLink className="btn btn-primary">
             Solicitar orçamento
-          </Link>
+          </QuoteLink>
         </section>
 
         <nav className="sp-others" aria-labelledby="sp-others-title">

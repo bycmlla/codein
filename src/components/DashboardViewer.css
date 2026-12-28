@@ -1,0 +1,240 @@
+/* Relatório do Power BI incorporado */
+.dv {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #12151e;
+  overflow: hidden;
+}
+
+.dv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dv-hint {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.dv-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.dv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dv-btn:hover {
+  border-color: var(--primary);
+  background: rgba(46, 107, 255, 0.08);
+}
+
+.dv-btn:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+.dv-btn svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary-light);
+}
+
+/* Relatórios em 16:9, mais a barra inferior do Power BI (56px), para não sobrar borda */
+.dv-frame {
+  position: relative;
+  height: 0;
+  padding-bottom: calc(56.25% + 56px);
+  background: #0b0d12;
+}
+
+.dv-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Carregamento: a prévia do próprio relatório, escurecida, até ele aparecer */
+.dv-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* perto do topo: em telas comuns, o centro do relatório fica abaixo da dobra */
+  place-items: start center;
+  overflow: hidden;
+  background: #0b0d12;
+  transition: opacity 500ms ease, visibility 500ms;
+}
+
+.dv-loading.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dv-loading img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 56px);
+  object-fit: cover;
+  object-position: top;
+  opacity: 0.22;
+  filter: blur(6px);
+}
+
+.dv-loading-box {
+  position: relative;
+  margin-top: min(6vw, 110px);
+  padding: 24px;
+  text-align: center;
+}
+
+.dv-loading-box p {
+  margin: 18px 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.dv-loading-box .dv-slow {
+  margin-top: 8px;
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.dv-spinner {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(110, 150, 255, 0.25);
+  border-top-color: var(--primary-light);
+  border-radius: 50%;
+  animation: dv-spin 900ms linear infinite;
+}
+
+@keyframes dv-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.dv-hint-mobile {
+  display: none;
+}
+
+/* Tela cheia */
+.dv.is-full .dv-loading {
+  place-items: center;
+}
+
+.dv.is-full .dv-loading-box {
+  margin-top: 0;
+}
+
+.dv.is-full {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+
+.dv.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.dv.is-full .dv-bar {
+  padding: 8px 12px 8px 18px;
+}
+
+.dv.is-full .dv-hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.dv.is-full .dv-frame {
+  flex: 1;
+  height: auto;
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .dv-hint-desktop {
+    display: none;
+  }
+
+  .dv-hint-mobile {
+    display: inline;
+  }
+
+  .dv-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
+
+  .dv-btn {
+    flex: 1;
+    padding: 11px 10px;
+    font-size: 0.92rem;
+  }
+
+  .dv.is-full .dv-bar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* em tela cheia no celular, só o botão de sair */
+  .dv.is-full .dv-actions a {
+    display: none;
+  }
+}
+
+/* celular deitado em tela cheia: barra mais baixa, para sobrar altura para o relatório */
+@media (max-height: 480px) {
+  .dv.is-full .dv-bar {
+    padding-block: 4px;
+  }
+
+  .dv.is-full .dv-btn {
+    padding-block: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-spinner {
+    animation-duration: 3s;
+  }
+
+  .dv-loading {
+    transition: none;
+  }
+}

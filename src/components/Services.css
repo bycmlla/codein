@@ -30,7 +30,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   /* todas as linhas com a mesma altura → todos os cards iguais;
-     o 7º card fica na 1ª coluna, com a mesma largura dos demais */
+     na última linha, os cards mantêm a mesma largura dos demais */
   grid-auto-rows: 1fr;
   gap: 24px;
 }

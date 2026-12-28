@@ -1,4 +1,5 @@
 import HeroVisual from './HeroVisual.jsx'
+import QuoteLink from './QuoteLink.jsx'
 import './Hero.css'
 
 export default function Hero() {
@@ -21,9 +22,9 @@ export default function Hero() {
           </p>
 
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#orcamento">
+            <QuoteLink className="btn btn-primary">
               Conte seu projeto
-            </a>
+            </QuoteLink>
             <a className="link" href="#projetos">
               Explorar projetos
             </a>

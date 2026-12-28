@@ -1,14 +1,16 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
 import ServiceIcon from '../components/ServiceIcon.jsx'
+import { useReveal } from '../components/useReveal.js'
+import { whatsappLink } from '../data/contact.js'
 import automationImage from '../assets/automation-flow.webp'
 import automationImageSmall from '../assets/automation-flow-small.webp'
 import './ServicePage.css'
 import './AutomationsPage.css'
 
-const CONTACT = `https://wa.me/5533998759437?text=${encodeURIComponent(
+const CONTACT = whatsappLink(
   'Olá! Gostaria de conversar sobre uma solução de automação para minha empresa.',
-)}`
+)
 
 const solutions = [
   {
@@ -75,33 +77,7 @@ export default function AutomationsPage({ service }) {
     if (!window.location.hash) titleRef.current?.focus({ preventScroll: true })
   }, [])
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) {
-      return
-    }
-
-    const elements = [...pageRef.current.querySelectorAll('[data-reveal]')]
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
-        entry.target.dataset.reveal = 'visible'
-        observer.unobserve(entry.target)
-      })
-    }, { threshold: 0.08 })
-
-    elements.forEach((element) => {
-      // O conteúdo permanece visível sem JavaScript ou sem suporte à animação.
-      if (element.getBoundingClientRect().top >= window.innerHeight) {
-        element.dataset.reveal = 'pending'
-        observer.observe(element)
-      }
-    })
-
-    return () => {
-      observer.disconnect()
-      elements.forEach((element) => { element.dataset.reveal = '' })
-    }
-  }, [])
+  useReveal(pageRef)
 
   return (
     <article className="service-page automations-page" ref={pageRef}>

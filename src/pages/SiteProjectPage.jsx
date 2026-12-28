@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
+import QuoteLink from '../components/QuoteLink.jsx'
 import { siteProjects, siteProjectPath } from '../data/siteProjects.js'
 import ProjectGallery from '../components/ProjectGallery.jsx'
 import './ServicePage.css'
@@ -82,9 +83,9 @@ export default function SiteProjectPage({ project }) {
           <Link className="btn btn-outline" to={BACK_TO_PROJECTS}>
             ← Voltar para os projetos
           </Link>
-          <Link className="btn btn-primary" to="/#orcamento">
+          <QuoteLink className="btn btn-primary">
             Conversar sobre meu projeto
-          </Link>
+          </QuoteLink>
         </div>
       </div>
     </article>

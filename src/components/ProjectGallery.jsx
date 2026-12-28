@@ -15,7 +15,7 @@ import './ProjectGallery.css'
 /** Capturas bem mais altas que largas (páginas inteiras) são ampliadas com rolagem. */
 const TALL_RATIO = 1.25
 
-function useImageLabel(name, kind, images, hasCover) {
+export function useImageLabel(name, kind, images, hasCover) {
   return useCallback(
     (index) =>
       index === 0 && hasCover
@@ -26,7 +26,7 @@ function useImageLabel(name, kind, images, hasCover) {
 }
 
 /** Visualizador ampliado (tela cheia), com setas, Esc e foco preso no diálogo. */
-function Lightbox({ name, images, index, label, onChange, onClose }) {
+export function Lightbox({ name, images, index, label, onChange, onClose }) {
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
   const [tallSrc, setTallSrc] = useState(null)

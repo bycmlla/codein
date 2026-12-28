@@ -1,4 +1,42 @@
 const paths = {
+  // Gráfico com linha de tendência — business intelligence
+  analytics: (
+    <>
+      <path d="M3.5 3.5v17h17" />
+      <path d="M8 17v-4M12.5 17V10.5M17 17v-6" />
+      <path d="m7.5 8.5 4-3.5 3.5 2.5 5-4.5" />
+    </>
+  ),
+  truck: (
+    <>
+      <path d="M2.5 5.5h11.5v11H9.5M4.5 16.5h-2v-11M14 9.5h4l3.5 3.5v3.5h-2M14 16.5h.5" />
+      <circle cx="7" cy="17" r="2.2" />
+      <circle cx="17" cy="17" r="2.2" />
+    </>
+  ),
+  cost: (
+    <>
+      <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z" />
+      <path d="M15.5 3.5a7 7 0 0 1 5 5h-5z" />
+    </>
+  ),
+  target: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M12 12h.01" />
+    </>
+  ),
+  database: (
+    <>
+      <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" />
+      <path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13" />
+      <path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8" />
+    </>
+  ),
+  expand: <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />,
+  collapse: <path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" />,
+  external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   report: (
     <>
       <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />

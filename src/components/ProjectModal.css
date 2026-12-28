@@ -1,0 +1,284 @@
+/* Modal de projeto do portfólio. A imagem ampliada usa as classes .lb-* de SiteProjectPage.css */
+
+.pm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* abaixo da imagem ampliada (100) */
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(4, 5, 8, 0.8);
+  animation: pm-fade 200ms ease;
+}
+
+.pm-panel {
+  position: relative;
+  display: flex;
+  width: min(1200px, 100%);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #171a24;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
+  animation: pm-rise 260ms ease;
+}
+
+.pm-scroll {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px;
+  padding: 40px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.pm-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #171a24;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+.pm-close:hover {
+  background: rgba(46, 107, 255, 0.16);
+  color: var(--primary-light);
+}
+
+.pm-close:focus-visible,
+.pm-shot:focus-visible,
+.pm-video:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* Informações: à direita no desktop, primeiro no celular */
+.pm-info {
+  order: 2;
+}
+
+.pm-title {
+  margin: 0;
+  padding-right: 48px;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  outline: none;
+}
+
+.pm-category {
+  margin: 10px 0 0;
+  font-weight: 500;
+  color: var(--primary-light);
+}
+
+.pm-tags {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pm-tags li {
+  padding: 8px 14px;
+  border: 1px solid rgba(110, 150, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(46, 107, 255, 0.18);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.pm-text {
+  margin-top: 24px;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: #dfe2ec;
+}
+
+.pm-text p {
+  margin: 0;
+}
+
+.pm-text p + p {
+  margin-top: 20px;
+}
+
+.pm-label {
+  margin: 32px 0 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.pm-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pm-features li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  line-height: 1.45;
+  color: #dfe2ec;
+}
+
+.pm-features li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 12px;
+  height: 2px;
+  translate: 0 -4px;
+  background: var(--primary);
+}
+
+.pm-action {
+  margin-top: 32px;
+  padding: 14px 24px;
+  font-size: 1rem;
+}
+
+/* Imagens: a principal em cima e as demais em grade */
+.pm-gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pm-main {
+  grid-column: 1 / -1;
+}
+
+.pm-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #0b0d12;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.pm-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 4; /* a mais larga das capturas: o corte é só embaixo, nunca nas laterais */
+  object-fit: cover;
+  object-position: top;
+  transition: opacity 200ms ease;
+}
+
+.pm-main .pm-shot img {
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.pm-shot:hover img {
+  opacity: 0.85;
+}
+
+/* Capturas de celular */
+.pm-aplicativos .pm-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pm-aplicativos li:not(.pm-main) .pm-shot img {
+  aspect-ratio: 9 / 19;
+}
+
+.pm-video {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #000;
+}
+
+.pm-video.is-wide {
+  max-width: none;
+  margin-bottom: 12px;
+  aspect-ratio: 23 / 10;
+}
+
+/* Texto curto e muitas imagens: as informações acompanham a rolagem */
+@media (min-width: 901px) {
+  .pm-sites .pm-info {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .pm-overlay {
+    padding: 12px;
+  }
+
+  .pm-panel {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 16px;
+  }
+
+  .pm-scroll {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 20px;
+  }
+
+  .pm-info {
+    order: 0;
+  }
+
+  .pm-close {
+    top: 14px;
+    right: 12px;
+  }
+}
+
+@keyframes pm-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-overlay,
+  .pm-panel {
+    animation: none;
+  }
+}

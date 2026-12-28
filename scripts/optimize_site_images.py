@@ -4,6 +4,7 @@ Gera versões otimizadas (WebP) das capturas dos projetos do portfólio.
   Sites:    src/assets/Sites/**     →  src/assets/sites-web/**
   Sistemas: src/assets/Sistemas/**  →  src/assets/sistemas-web/**
   Apps:     src/assets/Apps/**      →  src/assets/apps-web/**
+  Dashboards: src/assets/Dashboards/** →  src/assets/dashboards-web/**
 
 Os arquivos originais nunca são alterados. Para cada imagem são gerados:
   <nome>.webp        — versão para visualização ampliada (até 2000px de largura)
@@ -29,7 +30,10 @@ JOBS = [
     (ASSETS / "Sites", ASSETS / "sites-web", False),
     (ASSETS / "Sistemas", ASSETS / "sistemas-web", True),
     (ASSETS / "Apps", ASSETS / "apps-web", True),
+    (ASSETS / "Dashboards", ASSETS / "dashboards-web", True),
 ]
+# Em Dashboards, as versões "background" (com moldura) e o banner do Power BI não vão para o site
+IGNORED = {"Dashboards": ("background", "powebiflamme")}
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 SIZES = {"": (2000, 86), ".thumb": (900, 80)}
 
@@ -64,6 +68,8 @@ def main() -> None:
 
         for src in sorted(src_root.rglob("*")):
             if src.suffix.lower() not in EXTS or not src.is_file():
+                continue
+            if any(word in src.stem.lower() for word in IGNORED.get(src_root.name, ())):
                 continue
             key = src.relative_to(ASSETS).as_posix()
             dests = outputs_for(src_root, out_root, src)

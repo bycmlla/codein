@@ -1,0 +1,45 @@
+/* Página interna de dashboard — cabeçalho compacto para o relatório aparecer logo */
+.dash-page {
+  padding-bottom: 72px;
+}
+
+.dash-header {
+  margin-top: 36px;
+}
+
+.dash-header .eyebrow {
+  margin-bottom: 18px;
+}
+
+.dash-title {
+  max-width: none;
+  font-size: clamp(2rem, 1rem + 2vw, 2.8rem);
+}
+
+.dash-intro {
+  margin-top: 18px;
+  max-width: 860px;
+  font-size: 1.15rem;
+}
+
+/* O relatório usa quase toda a largura da janela, além da largura dos textos */
+.dash-wide {
+  max-width: 1808px;
+  margin: 36px auto 0;
+  padding: 0 24px;
+}
+
+@media (max-width: 760px) {
+  .dash-header {
+    margin-top: 28px;
+  }
+
+  .dash-intro {
+    font-size: 1.05rem;
+  }
+
+  .dash-wide {
+    margin-top: 28px;
+    padding: 0 12px;
+  }
+}

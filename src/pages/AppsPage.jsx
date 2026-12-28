@@ -23,7 +23,12 @@ export default function AppsPage({ service }) {
         <ul className="site-grid app-grid">
           {appProjects.map((project) => (
             <li key={project.id}>
-              <Link className="site-card app-card" to={appProjectPath(project.id)}>
+              <Link
+                overlay
+                aria-haspopup="dialog"
+                className="site-card app-card"
+                to={appProjectPath(project.id)}
+              >
                 <div className="site-card-media">
                   {project.cover && (
                     <img
@@ -42,9 +47,6 @@ export default function AppsPage({ service }) {
                   <h3 className="site-card-title">{project.name}</h3>
                   <p className="site-card-text">{project.summary}</p>
                   <span className="app-card-media-label">Imagens e vídeo</span>
-                  <span className="site-card-more">
-                    Ver projeto <span className="site-card-arrow" aria-hidden="true">→</span>
-                  </span>
                 </div>
               </Link>
             </li>

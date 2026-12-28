@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
 import { siteProjects, siteProjectPath } from '../data/siteProjects.js'
+import QuoteLink from '../components/QuoteLink.jsx'
 import ServiceIcon from '../components/ServiceIcon.jsx'
 import Faq from '../components/Faq.jsx'
 import './ServicePage.css'
 import './SitesPage.css'
-
-const CONTACT = '/#orcamento'
 
 const types = [
   {
@@ -107,9 +106,9 @@ export default function SitesPage({ service }) {
             combinando design moderno, boa navegação e desempenho para apresentar sua empresa e seus
             produtos da melhor forma.
           </p>
-          <Link className="btn btn-outline sites-intro-cta" to={CONTACT}>
+          <QuoteLink className="btn btn-outline sites-intro-cta">
             Solicitar orçamento
-          </Link>
+          </QuoteLink>
         </header>
 
         {/* 2. Sobre o serviço */}
@@ -170,7 +169,7 @@ export default function SitesPage({ service }) {
           <ul className="site-grid">
             {siteProjects.map((p) => (
               <li key={p.id}>
-                <Link className="site-card" to={siteProjectPath(p.id)}>
+                <Link overlay aria-haspopup="dialog" className="site-card" to={siteProjectPath(p.id)}>
                   <div className="site-card-media">
                     {p.cover && (
                       <img
@@ -253,9 +252,9 @@ export default function SitesPage({ service }) {
             Conte um pouco sobre o que você precisa. Vamos conversar sobre a melhor forma de colocar
             sua ideia em prática.
           </p>
-          <Link className="btn btn-primary" to={CONTACT}>
+          <QuoteLink className="btn btn-primary">
             Conversar sobre meu projeto
-          </Link>
+          </QuoteLink>
         </section>
       </div>
     </article>

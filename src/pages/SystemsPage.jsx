@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
-import { systemProjects, systemProjectPath, SYSTEMS_CONTACT } from '../data/systemProjects.js'
+import { systemProjects, systemProjectPath } from '../data/systemProjects.js'
+import QuoteLink from '../components/QuoteLink.jsx'
 import ServiceIcon from '../components/ServiceIcon.jsx'
 import Faq from '../components/Faq.jsx'
 import './ServicePage.css'
@@ -125,9 +126,9 @@ export default function SystemsPage({ service }) {
             tudo. Na Vexo, desenvolvemos sistemas personalizados para organizar informações,
             facilitar processos e ajudar você a ter mais controle sobre o seu negócio.
           </p>
-          <Link className="btn btn-outline sites-intro-cta" to={SYSTEMS_CONTACT}>
+          <QuoteLink className="btn btn-outline sites-intro-cta">
             Solicitar orçamento
-          </Link>
+          </QuoteLink>
         </header>
 
         {/* 2. Sobre o serviço */}
@@ -195,7 +196,12 @@ export default function SystemsPage({ service }) {
           <ul className="site-grid sys-grid">
             {systemProjects.map((p) => (
               <li key={p.id}>
-                <Link className="site-card sys-card" to={systemProjectPath(p.id)}>
+                <Link
+                  overlay
+                  aria-haspopup="dialog"
+                  className="site-card sys-card"
+                  to={systemProjectPath(p.id)}
+                >
                   <div className="site-card-media">
                     {p.cover && (
                       <img
@@ -326,9 +332,9 @@ export default function SystemsPage({ service }) {
             Conte um pouco sobre sua ideia ou sobre os desafios da sua operação. Vamos conversar e
             entender como podemos ajudar.
           </p>
-          <Link className="btn btn-primary" to={SYSTEMS_CONTACT}>
+          <QuoteLink className="btn btn-primary">
             Conversar sobre meu projeto
-          </Link>
+          </QuoteLink>
         </section>
       </div>
     </article>

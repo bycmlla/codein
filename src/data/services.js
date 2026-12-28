@@ -41,67 +41,8 @@ export const services = [
     ],
   },
   {
-    slug: 'aplicativos',
-    number: '03',
-    icon: 'phone',
-    title: 'Desenvolvimento de Aplicativos',
-    summary:
-      'Criamos aplicativos nativos para iOS e Android, desenvolvidos de acordo com as necessidades da sua empresa ou para transformar sua ideia em um produto digital.',
-    seoTitle: 'Desenvolvimento de Aplicativos iOS e Android | Vexo Tecnologia',
-    seoDescription:
-      'Aplicativos nativos para iOS e Android, feitos para as necessidades da sua empresa ou para transformar sua ideia em um produto digital.',
-    items: [
-      {
-        title: 'Aplicativos para iOS e Android',
-        description:
-          'Desenvolvemos aplicativos móveis nativos para atender às necessidades da sua empresa ou transformar sua ideia em um produto digital.',
-      },
-    ],
-  },
-  {
-    slug: 'automacoes',
-    number: '04',
-    icon: 'workflow',
-    title: 'Automações e Integrações',
-    summary:
-      'Automatizamos tarefas repetitivas e conectamos sistemas, plataformas e APIs para integrar informações, reduzir o trabalho manual e facilitar sua rotina.',
-    seoTitle: 'Automação de Processos e Integração de Sistemas | Vexo Tecnologia',
-    seoDescription:
-      'Automação de tarefas repetitivas e integração de sistemas, plataformas e APIs para reduzir o trabalho manual e evitar retrabalho.',
-    items: [
-      {
-        title: 'Automação de processos',
-        description:
-          'Automatizamos tarefas repetitivas e rotinas de trabalho, reduzindo a necessidade de processos manuais e facilitando o dia a dia.',
-      },
-      {
-        title: 'Integração de sistemas e APIs',
-        description:
-          'Conectamos diferentes sistemas e plataformas para que as informações possam ser compartilhadas automaticamente, evitando retrabalho e processos duplicados.',
-      },
-    ],
-  },
-  {
-    slug: 'inteligencia-artificial',
-    number: '05',
-    icon: 'ai',
-    title: 'Inteligência Artificial para Empresas',
-    summary:
-      'Integramos inteligência artificial aos seus sistemas e processos para automatizar atendimentos, analisar informações e facilitar tarefas do dia a dia.',
-    seoTitle: 'Inteligência Artificial para Empresas | Vexo Tecnologia',
-    seoDescription:
-      'Integração de inteligência artificial a sistemas e processos para automatizar atendimentos, analisar informações e apoiar o dia a dia.',
-    items: [
-      {
-        title: 'Inteligência Artificial para empresas',
-        description:
-          'Integramos recursos de IA a sistemas e processos existentes, permitindo automatizar atendimentos, analisar informações e apoiar tarefas do dia a dia.',
-      },
-    ],
-  },
-  {
     slug: 'suporte-ti',
-    number: '06',
+    number: '03',
     icon: 'support',
     title: 'Suporte e Infraestrutura de TI',
     summary:
@@ -133,8 +74,49 @@ export const services = [
     ],
   },
   {
+    slug: 'aplicativos',
+    number: '04',
+    icon: 'phone',
+    title: 'Desenvolvimento de Aplicativos',
+    summary:
+      'Criamos aplicativos nativos para iOS e Android, desenvolvidos de acordo com as necessidades da sua empresa ou para transformar sua ideia em um produto digital.',
+    seoTitle: 'Desenvolvimento de Aplicativos iOS e Android | Vexo Tecnologia',
+    seoDescription:
+      'Aplicativos nativos para iOS e Android, feitos para as necessidades da sua empresa ou para transformar sua ideia em um produto digital.',
+    items: [
+      {
+        title: 'Aplicativos para iOS e Android',
+        description:
+          'Desenvolvemos aplicativos móveis nativos para atender às necessidades da sua empresa ou transformar sua ideia em um produto digital.',
+      },
+    ],
+  },
+  {
+    slug: 'automacoes',
+    number: '05',
+    icon: 'workflow',
+    title: 'Automações e Integrações',
+    summary:
+      'Automatizamos tarefas repetitivas e conectamos sistemas, plataformas e APIs para integrar informações, reduzir o trabalho manual e facilitar sua rotina.',
+    seoTitle: 'Automação de Processos e Integração de Sistemas | Vexo Tecnologia',
+    seoDescription:
+      'Automação de tarefas repetitivas e integração de sistemas, plataformas e APIs para reduzir o trabalho manual e evitar retrabalho.',
+    items: [
+      {
+        title: 'Automação de processos',
+        description:
+          'Automatizamos tarefas repetitivas e rotinas de trabalho, reduzindo a necessidade de processos manuais e facilitando o dia a dia.',
+      },
+      {
+        title: 'Integração de sistemas e APIs',
+        description:
+          'Conectamos diferentes sistemas e plataformas para que as informações possam ser compartilhadas automaticamente, evitando retrabalho e processos duplicados.',
+      },
+    ],
+  },
+  {
     slug: 'presenca-digital',
-    number: '07',
+    number: '06',
     icon: 'megaphone',
     title: 'Presença e Divulgação Digital',
     summary:
@@ -152,6 +134,35 @@ export const services = [
         title: 'Gestão de tráfego pago',
         description:
           'Planejamos e gerenciamos anúncios para divulgar seus produtos ou serviços, alcançar potenciais clientes e atrair mais visitantes para seus canais digitais.',
+      },
+    ],
+  },
+  {
+    slug: 'business-intelligence',
+    number: '07',
+    icon: 'analytics',
+    title: 'Business Intelligence e Dashboards',
+    summary:
+      'Desenvolvemos dashboards interativos em Power BI, integrando dados de diferentes fontes para acompanhar indicadores de desempenho, analisar resultados e facilitar a tomada de decisões estratégicas.',
+    seoTitle: 'Business Intelligence e Dashboards em Power BI | Vexo Tecnologia',
+    seoDescription:
+      'Dashboards personalizados em Power BI para centralizar informações, automatizar relatórios e acompanhar os principais indicadores da sua empresa.',
+  },
+  {
+    slug: 'inteligencia-artificial',
+    number: '08',
+    icon: 'ai',
+    title: 'Inteligência Artificial para Empresas',
+    summary:
+      'Integramos inteligência artificial aos seus sistemas e processos para automatizar atendimentos, analisar informações e facilitar tarefas do dia a dia.',
+    seoTitle: 'Inteligência Artificial para Empresas | Vexo Tecnologia',
+    seoDescription:
+      'Integração de inteligência artificial a sistemas e processos para automatizar atendimentos, analisar informações e apoiar o dia a dia.',
+    items: [
+      {
+        title: 'Inteligência Artificial para empresas',
+        description:
+          'Integramos recursos de IA a sistemas e processos existentes, permitindo automatizar atendimentos, analisar informações e apoiar tarefas do dia a dia.',
       },
     ],
   },
