@@ -8,9 +8,14 @@
  *
  * Imagens com dados sensíveis ficam listadas em scripts/imagens_em_revisao.json
  * e não são publicadas até serem liberadas.
+ *
+ * Vídeos do YouTube (`youtube`): `videoId` é o vídeo principal, no topo do modal, e `playlist`
+ * é a imagem com link logo abaixo dele. As imagens ficam na subpasta "YouTube" do projeto,
+ * que não entra na galeria.
  */
 import { collectImages } from './projectImages.js'
-import portalGmacVideo from '../assets/Sistemas/Portal GMAC/gmac_video.mp4?url'
+import portalGmacPoster from '../assets/sistemas-web/Portal GMAC/YouTube/apresentacao.thumb.webp?url'
+import portalGmacPlaylist from '../assets/sistemas-web/Portal GMAC/YouTube/playlist.webp?url'
 
 const systemProjectList = [
   {
@@ -35,7 +40,15 @@ const systemProjectList = [
       'Relatórios e indicadores',
       'Planejamento operacional',
     ],
-    video: portalGmacVideo,
+    youtube: {
+      videoId: 'm_1I8W8T8J4',
+      title: 'Apresentação do Portal GMAC',
+      poster: portalGmacPoster,
+      playlist: {
+        url: 'https://www.youtube.com/playlist?list=PLLjsfzaAc7sg',
+        image: portalGmacPlaylist,
+      },
+    },
   },
   {
     id: 'vexo',

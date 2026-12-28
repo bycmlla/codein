@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { closeOverlay, useDocumentMeta } from '../router.jsx'
 import { Lightbox, useImageLabel } from './ProjectGallery.jsx'
 import QuoteLink from './QuoteLink.jsx'
+import YouTubeVideo, { YouTubeMark } from './YouTubeVideo.jsx'
 import '../pages/SiteProjectPage.css'
 import './ProjectModal.css'
 
@@ -30,10 +31,10 @@ const kinds = {
 
 export default function ProjectModal({ kind, project }) {
   const { service, of, cta } = kinds[kind]
-  const { images, tags, features, video, url } = project
+  const { images, tags, features, video, youtube, url } = project
   const name = project.shortName ?? project.name
-  // Gravações de sistemas são horizontais e ocupam o lugar da imagem principal
-  const videoFirst = Boolean(video) && kind === 'sistemas'
+  // O vídeo do YouTube ocupa o lugar da imagem principal
+  const hasMainImage = !youtube
   const paragraphs = project.about ?? [project.description].flat().filter(Boolean)
 
   const panelRef = useRef(null)
@@ -87,21 +88,6 @@ export default function ProjectModal({ kind, project }) {
     const items = panelRef.current.querySelectorAll('a[href], button, video')
     items[edge === 'first' ? 0 : items.length - 1]?.focus()
   }
-
-  const player = video && (
-    <video
-      className={`pm-video${videoFirst ? ' is-wide' : ''}`}
-      controls
-      playsInline
-      preload={videoFirst ? 'metadata' : 'none'}
-      poster={videoFirst ? undefined : (project.gallery[0]?.full ?? project.cover?.full)}
-      aria-label={`Demonstração ${of} ${name}`}
-    >
-      <source src={video} type="video/mp4" />
-      Seu navegador não suporta a reprodução de vídeo.{' '}
-      <a href={video}>Abrir o vídeo do {name}</a>.
-    </video>
-  )
 
   return (
     <>
@@ -171,18 +157,38 @@ export default function ProjectModal({ kind, project }) {
             </div>
 
             <div className="pm-media">
-              {videoFirst && player}
+              {youtube && (
+                <YouTubeVideo id={youtube.videoId} title={youtube.title} poster={youtube.poster} />
+              )}
               {images.length > 0 ? (
                 <ul className="pm-gallery" aria-label={`Imagens ${of} ${name}`}>
+                  {youtube?.playlist && (
+                    <li>
+                      <a
+                        className="pm-shot pm-playlist"
+                        href={youtube.playlist.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img src={youtube.playlist.image} alt="" />
+                        <span className="pm-playlist-label">
+                          <YouTubeMark />
+                          <span>
+                            Ver playlist no YouTube <span aria-hidden="true">↗</span>
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  )}
                   {images.map((img, i) => (
-                    <li key={img.full} className={i === 0 && !videoFirst ? 'pm-main' : undefined}>
+                    <li key={img.full} className={i === 0 && hasMainImage ? 'pm-main' : undefined}>
                       <button
                         type="button"
                         className="pm-shot"
                         onClick={() => setZoomed(i)}
                         aria-label={`Ampliar: ${label(i)}`}
                       >
-                        <img src={i === 0 && !videoFirst ? img.full : img.thumb} alt="" />
+                        <img src={i === 0 && hasMainImage ? img.full : img.thumb} alt="" />
                       </button>
                     </li>
                   ))}
@@ -191,10 +197,21 @@ export default function ProjectModal({ kind, project }) {
                 <p className="pm-text">As imagens deste projeto ainda não foram adicionadas.</p>
               )}
 
-              {video && !videoFirst && (
+              {video && (
                 <>
                   <h3 className="pm-label">Demonstração em vídeo</h3>
-                  {player}
+                  <video
+                    className="pm-video"
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={project.gallery[0]?.full ?? project.cover?.full}
+                    aria-label={`Demonstração ${of} ${name}`}
+                  >
+                    <source src={video} type="video/mp4" />
+                    Seu navegador não suporta a reprodução de vídeo.{' '}
+                    <a href={video}>Abrir o vídeo do {name}</a>.
+                  </video>
                 </>
               )}
             </div>
