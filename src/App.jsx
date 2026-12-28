@@ -2,6 +2,9 @@ import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Services from './components/Services.jsx'
 import Projects from './components/Projects.jsx'
+import About from './components/About.jsx'
+import QuoteCta from './components/QuoteCta.jsx'
+import Footer from './components/Footer.jsx'
 import ProjectModal from './components/ProjectModal.jsx'
 import ServicePage from './pages/ServicePage.jsx'
 import SitesPage from './pages/SitesPage.jsx'
@@ -28,6 +31,8 @@ function Home() {
       <Hero />
       <Services />
       <Projects />
+      <About />
+      <QuoteCta />
     </>
   )
 }
@@ -88,6 +93,7 @@ export default function App() {
       <main>
         <Routes pathname={pagePath} />
       </main>
+      <Footer />
       {open && <ProjectModal key={location.pathname} {...open} />}
     </>
   )

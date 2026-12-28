@@ -1,4 +1,41 @@
 const paths = {
+  // Contato e redes sociais — rodapé
+  call: (
+    <path d="M6.2 3.5h2.6a1 1 0 0 1 1 .8l.7 3.2a1 1 0 0 1-.5 1.1L8.2 9.7a12 12 0 0 0 6.1 6.1l1.1-1.8a1 1 0 0 1 1.1-.5l3.2.7a1 1 0 0 1 .8 1v2.6a2.2 2.2 0 0 1-2.4 2.2A16.4 16.4 0 0 1 4 5.9a2.2 2.2 0 0 1 2.2-2.4z" />
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2.2" />
+      <path d="m3.8 7 8.2 6 8.2-6" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M12 21s7-6.1 7-11.4A7 7 0 0 0 5 9.6C5 14.9 12 21 12 21z" />
+      <circle cx="12" cy="9.8" r="2.5" />
+    </>
+  ),
+  arrowUp: <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />,
+  instagram: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.8" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M16.9 7.1h.01" />
+    </>
+  ),
+  linkedin: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+      <path d="M8 10.8V16M8 8h.01M11.5 16v-5.2M11.5 13a2.2 2.2 0 0 1 4.4 0v3" />
+    </>
+  ),
+  facebook: <path d="M14.5 21v-7.5h2.7l.5-3.2h-3.2V8.4c0-1 .5-1.7 1.8-1.7h1.5V3.8c-.6-.1-1.3-.2-2-.2-2.8 0-4.5 1.6-4.5 4.4v2.3H8.5v3.2h2.8V21z" />,
+  youtube: (
+    <>
+      <rect x="2.8" y="5.5" width="18.4" height="13" rx="3.6" />
+      <path d="m10.3 9.3 4.7 2.7-4.7 2.7z" />
+    </>
+  ),
   // Gráfico com linha de tendência — business intelligence
   analytics: (
     <>

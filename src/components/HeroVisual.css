@@ -179,6 +179,12 @@
 
 /* Mobile: a imagem volta para o fluxo, abaixo do texto */
 @media (max-width: 960px) {
+  /* o tom azul termina suave, sem linha visível na divisa com a próxima seção */
+  .hero::before {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
+  }
+
   .cpu-visual {
     min-height: 0;
     margin: 16px calc(var(--gutter) * -1) 0;
@@ -191,8 +197,8 @@
     /* o render original preenche a largura; a extensão fica para fora, à esquerda */
     width: calc(100% * var(--board-scale, 1));
     margin-left: calc(100% - 100% * var(--board-scale, 1));
-    -webkit-mask-image: radial-gradient(ellipse 34% 56% at 71% 50%, #000 55%, transparent 100%);
-    mask-image: radial-gradient(ellipse 34% 56% at 71% 50%, #000 55%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 34% 50% at 71% 50%, #000 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse 34% 50% at 71% 50%, #000 60%, transparent 100%);
   }
 }
 

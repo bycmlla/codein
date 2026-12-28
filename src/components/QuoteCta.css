@@ -1,0 +1,43 @@
+/* Título e texto reaproveitam .sites-final-title e .sites-final-text (SitesPage.css) */
+.quote-cta {
+  padding: 24px 0 96px;
+}
+
+.quote-cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 40px;
+  border: 1px solid rgba(110, 150, 255, 0.2);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 55% 85% at 50% 0%, rgba(46, 107, 255, 0.24), transparent 100%),
+    linear-gradient(180deg, #101b3a, #0c1122);
+  text-align: center;
+}
+
+.quote-cta-box .sites-final-title {
+  text-wrap: balance;
+}
+
+.quote-cta-box .sites-final-text {
+  text-wrap: balance;
+}
+
+@media (max-width: 960px) {
+  .quote-cta {
+    padding: 40px 0 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .quote-cta-box {
+    padding: 40px 24px;
+    border-radius: 16px;
+  }
+
+  .quote-cta-box .sites-final-text {
+    margin-bottom: 28px;
+    font-size: 1.08rem;
+  }
+}

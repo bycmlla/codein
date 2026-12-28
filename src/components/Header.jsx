@@ -1,13 +1,8 @@
 import Logo from './Logo.jsx'
 import QuoteLink from './QuoteLink.jsx'
 import { Link } from '../router.jsx'
+import { navLinks } from '../data/navigation.js'
 import './Header.css'
-
-// Links absolutos ("/#...") para funcionarem também nas páginas de serviço
-const links = [
-  { label: 'Projetos', href: '/#projetos' },
-  { label: 'Serviços', href: '/#servicos' },
-]
 
 export default function Header() {
   return (
@@ -16,7 +11,7 @@ export default function Header() {
         <Logo />
         <nav className="nav" aria-label="Navegação principal">
           <ul className="nav-list">
-            {links.map((link) => (
+            {navLinks.map((link) => (
               <li key={link.href}>
                 <Link className="nav-link" to={link.href}>
                   {link.label}

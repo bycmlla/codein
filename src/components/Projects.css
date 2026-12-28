@@ -1,5 +1,5 @@
 .projects {
-  padding: 48px 0 120px;
+  padding: 48px 0 72px;
 }
 
 .section-title {
@@ -113,5 +113,11 @@
 
   .project-text {
     font-size: 1.08rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .projects {
+    padding-bottom: 0;
   }
 }

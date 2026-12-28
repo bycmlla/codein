@@ -1,0 +1,170 @@
+.footer {
+  border-top: 1px solid var(--line);
+  background: #0a0c11;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 350px) max-content max-content minmax(150px, max-content);
+  justify-content: space-between;
+  gap: 40px clamp(40px, 4.5vw, 84px);
+  padding: 56px 0 44px;
+}
+
+/* Identidade */
+.footer-about {
+  margin: 20px 0 0;
+  max-width: 350px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+
+/* Colunas */
+.footer-title {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.footer-list {
+  display: grid;
+  gap: 11px;
+  justify-items: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-link,
+.footer-area {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.footer-link {
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--primary-light);
+}
+
+.footer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 0;
+}
+
+.footer-item svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--primary-soft);
+}
+
+.footer-area span {
+  text-wrap: balance;
+}
+
+/* O e-mail aparece sempre inteiro; só quebra em telas muito estreitas */
+.footer-email {
+  overflow-wrap: anywhere;
+}
+
+/* Botões de ícone: redes sociais e voltar ao topo */
+.footer-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(110, 150, 255, 0.25);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--primary-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-icon-btn:hover {
+  border-color: var(--primary);
+  background: rgba(46, 107, 255, 0.12);
+  color: var(--primary-light);
+}
+
+.footer-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-link:focus-visible,
+.footer-icon-btn:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Barra inferior */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-legal {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Tablet: duas colunas */
+@media (max-width: 1100px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 32px;
+    padding: 44px 0 36px;
+  }
+}
+
+/* Celular: uma coluna */
+@media (max-width: 720px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding: 36px 0 30px;
+  }
+
+  .footer-title {
+    margin-bottom: 12px;
+  }
+
+  .footer-list {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 340px) {
+  .footer-email {
+    font-size: 0.94rem;
+  }
+}

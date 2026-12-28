@@ -3,7 +3,7 @@
  * Suporta abrir uma URL diretamente, atualizar a página e o botão Voltar,
  * além de links para âncoras de outra página (ex.: "/#servicos").
  */
-import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 
 const listeners = new Set()
 let version = 0
@@ -132,24 +132,32 @@ export function Link({ to, onClick, overlay, ...props }) {
 /**
  * Rola até a âncora (ou ao topo) sempre que a rota muda; no Voltar, restaura a posição.
  * `defaultAnchor` é o id usado quando o endereço não tem âncora.
+ * Dentro da mesma página a rolagem é suave; ao trocar de página, já abre no lugar certo.
  */
 export function useScrollOnNavigate(location, defaultAnchor) {
+  const previousPath = useRef(null)
+
   useLayoutEffect(() => {
+    const samePage = previousPath.current === location.pathname
+    previousPath.current = location.pathname
+
     const savedY = window.history.state?.scrollY
     if ((lastWasPop || location.background) && typeof savedY === 'number') {
       window.scrollTo(0, savedY)
       return
     }
     if (location.background) return // abriu um modal: a página atrás fica onde está
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior = samePage && !reduceMotion ? 'smooth' : 'auto'
     const anchor = location.hash ? decodeURIComponent(location.hash.slice(1)) : defaultAnchor
     if (anchor) {
       const el = document.getElementById(anchor)
       if (el) {
-        el.scrollIntoView()
+        el.scrollIntoView({ behavior })
         return
       }
     }
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, behavior })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key])
 }
