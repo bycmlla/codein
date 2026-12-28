@@ -3,10 +3,17 @@
  */
 
 /**
- * WhatsApp com DDI e DDD, só números. Todos aparecem no rodapé, nesta ordem;
- * o primeiro é o que recebe os pedidos de orçamento.
+ * Todos aparecem no rodapé, nesta ordem; o primeiro é o que recebe os pedidos de orçamento.
+ *
+ * - label: telefone como aparece no site.
+ * - whatsapp: número da conta no WhatsApp, com DDI e DDD, só números. Contas criadas antes do
+ *   nono dígito podem estar registradas sem o 9: nelas, o link com o 9 abre a tela de convite
+ *   em vez da conversa.
  */
-const WHATSAPP_NUMBERS = ['5533998759437', '5571996815406']
+const WHATSAPP_CONTACTS = [
+  { label: '(33) 99875-9437', whatsapp: '553398759437' },
+  { label: '(71) 99681-5406', whatsapp: '5571996815406' },
+]
 
 export const EMAIL = 'vexotecnologia2026@gmail.com'
 
@@ -22,14 +29,14 @@ const socialNetworks = [
 
 export const socials = socialNetworks.filter((network) => network.href)
 
-export const whatsappLink = (message, number = WHATSAPP_NUMBERS[0]) =>
+export const whatsappLink = (message, number = WHATSAPP_CONTACTS[0].whatsapp) =>
   `https://wa.me/${number}?text=${encodeURIComponent(message)}`
 
 /** Pedido de orçamento: usado por todos os botões de orçamento (ver components/QuoteLink.jsx). */
 export const QUOTE_LINK = whatsappLink('Olá! Vim pelo site da Vexo e gostaria de um orçamento.')
 
-/** Telefones do rodapé: 5533998759437 → (33) 99875-9437, com link para a conversa. */
-export const phones = WHATSAPP_NUMBERS.map((number) => ({
-  label: number.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3'),
-  href: whatsappLink('Olá! Vim pelo site da Vexo.', number),
+/** Telefones do rodapé, com link para a conversa. */
+export const phones = WHATSAPP_CONTACTS.map(({ label, whatsapp }) => ({
+  label,
+  href: whatsappLink('Olá! Vim pelo site da Vexo.', whatsapp),
 }))
