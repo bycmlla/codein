@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  overflow: hidden; /* a placa-mãe ocupa o lado direito de ponta a ponta */
+  overflow: hidden; /* o vídeo do processador vai até a borda da tela */
   /* sem respiro embaixo: o espaço até a próxima seção vem de --section-gap */
   padding: 88px 0 0;
 }

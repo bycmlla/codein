@@ -155,10 +155,10 @@
 }
 
 @media (max-width: 960px) {
-  /* sobe sobre a base da imagem da hero, que já está dissolvida no fundo */
+  /* sobe sobre a base do vídeo da hero, que já está dissolvida no fundo */
   .services {
     position: relative;
-    margin-top: -10vw;
+    margin-top: max(-10vw, -40px);
   }
 
   .services-grid {
