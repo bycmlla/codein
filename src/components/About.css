@@ -37,20 +37,22 @@
   border-radius: 18px;
 }
 
-/* As bordas da imagem se dissolvem no fundo do site, como na hero */
 .about-symbol {
   position: relative;
   height: 100%;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+  isolation: isolate; /* o brilho se mistura só com a imagem, não com a página */
 }
 
+/* As bordas da imagem se dissolvem no fundo do site, como na hero. A máscara fica só na
+   imagem, que não muda: em volta do brilho animado, seria refeita a cada quadro. */
 .about-symbol img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
 }
 
 /* Pulsação discreta do "V_" */
@@ -66,6 +68,10 @@
   mix-blend-mode: screen;
   opacity: 0.3;
   animation: symbol-pulse 4.5s ease-in-out infinite;
+}
+
+.about-symbol[data-paused] .about-symbol-glow {
+  animation-play-state: paused;
 }
 
 @keyframes symbol-pulse {

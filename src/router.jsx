@@ -95,9 +95,15 @@ export function Redirect({ to }) {
   return null
 }
 
+/** Página sendo gerada no build: o endereço vem de src/entry-server.jsx; o resto sai daqui. */
+export const serverPage = { pathname: '/', title: undefined, description: undefined }
+
+const getVersion = () => version
+
 /** Re-renderiza a cada navegação e devolve a localização atual. */
 export function useLocation() {
-  useSyncExternalStore(subscribe, () => version)
+  useSyncExternalStore(subscribe, getVersion, getVersion)
+  if (import.meta.env.SSR) return { pathname: serverPage.pathname, hash: '', key: 0 }
   return {
     pathname: stripBase(window.location.pathname),
     hash: window.location.hash,
@@ -138,6 +144,7 @@ export function useScrollOnNavigate(location, defaultAnchor) {
   const previousPath = useRef(null)
 
   useLayoutEffect(() => {
+    const firstPage = previousPath.current === null
     const samePage = previousPath.current === location.pathname
     previousPath.current = location.pathname
 
@@ -157,6 +164,8 @@ export function useScrollOnNavigate(location, defaultAnchor) {
         return
       }
     }
+    // A página já vem pronta do build: quem rolou antes de o JavaScript chegar fica onde está
+    if (firstPage) return
     window.scrollTo({ top: 0, behavior })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key])
@@ -169,6 +178,8 @@ if (typeof window !== 'undefined') {
 
 /** Título e descrição da página para SEO; ao sair (ex.: fechar um modal), volta aos anteriores. */
 export function useDocumentMeta(title, description) {
+  if (import.meta.env.SSR) Object.assign(serverPage, { title, description })
+
   useEffect(() => {
     const previousTitle = document.title
     document.title = title

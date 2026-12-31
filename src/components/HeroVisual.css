@@ -13,13 +13,30 @@
   width: min(62vw, 1040px);
   aspect-ratio: 928 / 704;
   translate: 0 -50%;
-  /* as bordas se dissolvem no fundo do site; a da esquerda, atrás do texto */
-  --fade-x: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.35) 16%, #000 34%);
-  --fade-y: linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent);
-  -webkit-mask-image: var(--fade-x), var(--fade-y);
-  mask-image: var(--fade-x), var(--fade-y);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  --solid: rgb(var(--bg-rgb));
+  --clear: rgba(var(--bg-rgb), 0);
+  --fade-x: linear-gradient(
+    to right,
+    var(--solid),
+    rgba(var(--bg-rgb), 0.65) 16%,
+    var(--clear) 34%
+  );
+  --fade-y: linear-gradient(
+    to bottom,
+    var(--solid),
+    var(--clear) 16%,
+    var(--clear) 80%,
+    var(--solid)
+  );
+}
+
+/* As bordas se dissolvem no fundo do site; a da esquerda, atrás do texto.
+   É um degradê por cima do vídeo, e não uma máscara, que seria refeita a cada quadro. */
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: -1px; /* cobre a borda inteira, sem deixar um fio do vídeo aparecer */
+  background: var(--fade-x), var(--fade-y);
 }
 
 .hero-media img,
@@ -66,11 +83,11 @@
     right: calc((100vw - 1920px) / 2);
     --fade-x: linear-gradient(
       to right,
-      transparent,
-      rgba(0, 0, 0, 0.35) 16%,
-      #000 34%,
-      #000 82%,
-      transparent
+      var(--solid),
+      rgba(var(--bg-rgb), 0.65) 16%,
+      var(--clear) 34%,
+      var(--clear) 82%,
+      var(--solid)
     );
   }
 }
@@ -91,7 +108,13 @@
     max-width: 600px;
     margin: 0 auto;
     aspect-ratio: 720 / 704;
-    --fade-x: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    --fade-x: linear-gradient(
+      to right,
+      var(--solid),
+      var(--clear) 14%,
+      var(--clear) 86%,
+      var(--solid)
+    );
   }
 
   .hero::after {

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
+import { CARD_SIZES } from '../data/projectImages.js'
 import { systemProjects, systemProjectPath } from '../data/systemProjects.js'
 import QuoteLink from '../components/QuoteLink.jsx'
+import Picture from '../components/Picture.jsx'
 import ServiceIcon from '../components/ServiceIcon.jsx'
 import Faq from '../components/Faq.jsx'
 import './ServicePage.css'
@@ -204,11 +206,10 @@ export default function SystemsPage({ service }) {
                 >
                   <div className="site-card-media">
                     {p.cover && (
-                      <img
-                        src={p.cover.thumb}
+                      <Picture
+                        image={p.cover}
+                        sizes={CARD_SIZES}
                         alt={`Tela do sistema ${p.shortName}`}
-                        loading="lazy"
-                        decoding="async"
                       />
                     )}
                   </div>

@@ -1,5 +1,7 @@
 import { Link } from '../router.jsx'
 import { dashboardPath } from '../data/dashboards.js'
+import { CARD_SIZES } from '../data/projectImages.js'
+import Picture from './Picture.jsx'
 
 /* Card da galeria de dashboards. Só a imagem estática é carregada; o relatório abre na página interna. */
 export default function DashboardCard({ dashboard }) {
@@ -9,14 +11,7 @@ export default function DashboardCard({ dashboard }) {
     <Link className="site-card dash-card" to={dashboardPath(slug)}>
       <div className="site-card-media">
         {capa ? (
-          <img
-            src={capa.thumb}
-            srcSet={`${capa.thumb} 900w, ${capa.full} 1800w`}
-            sizes="(max-width: 640px) 90vw, (max-width: 1100px) 45vw, 520px"
-            alt={`Prévia do dashboard ${titulo}`}
-            loading="lazy"
-            decoding="async"
-          />
+          <Picture image={capa} sizes={CARD_SIZES} alt={`Prévia do dashboard ${titulo}`} />
         ) : (
           <span className="dash-card-empty">Prévia em breve</span>
         )}

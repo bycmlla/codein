@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Logo from './Logo.jsx'
 import QuoteLink from './QuoteLink.jsx'
 import ServiceIcon from './ServiceIcon.jsx'
@@ -13,6 +14,10 @@ function backToTop() {
 
 /** Rodapé de todas as páginas. Os contatos e as redes sociais ficam em src/data/contact.js. */
 export default function Footer() {
+  // Começa com o ano do build, igual ao do HTML pronto, e corrige se ele já tiver virado
+  const [year, setYear] = useState(__BUILD_YEAR__)
+  useEffect(() => setYear(new Date().getFullYear()), [])
+
   return (
     <footer className="footer">
       <div className="container">
@@ -104,7 +109,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-legal">
-            © {new Date().getFullYear()} Vexo Tecnologia. Todos os direitos reservados.
+            © {year} Vexo Tecnologia. Todos os direitos reservados.
           </p>
           <button
             type="button"

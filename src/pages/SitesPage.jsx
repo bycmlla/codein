@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
+import { CARD_SIZES } from '../data/projectImages.js'
 import { siteProjects, siteProjectPath } from '../data/siteProjects.js'
 import QuoteLink from '../components/QuoteLink.jsx'
+import Picture from '../components/Picture.jsx'
 import ServiceIcon from '../components/ServiceIcon.jsx'
 import Faq from '../components/Faq.jsx'
 import './ServicePage.css'
@@ -172,11 +174,10 @@ export default function SitesPage({ service }) {
                 <Link overlay aria-haspopup="dialog" className="site-card" to={siteProjectPath(p.id)}>
                   <div className="site-card-media">
                     {p.cover && (
-                      <img
-                        src={p.cover.thumb}
+                      <Picture
+                        image={p.cover}
+                        sizes={CARD_SIZES}
                         alt={`Capa do site ${p.name}`}
-                        loading="lazy"
-                        decoding="async"
                       />
                     )}
                   </div>

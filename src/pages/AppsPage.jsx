@@ -1,8 +1,12 @@
 import { Link } from '../router.jsx'
 import { appProjects, appProjectPath } from '../data/appProjects.js'
+import Picture from '../components/Picture.jsx'
 import ServicePage from './ServicePage.jsx'
 import './SitesPage.css'
 import './AppsPage.css'
+
+/** Espaço que a capa ocupa no card (.app-grid, em AppsPage.css) */
+const COVER_SIZES = '(max-width: 640px) calc(100vw - 48px), (max-width: 1856px) calc(43vw - 12px), 788px'
 
 export default function AppsPage({ service }) {
   return (
@@ -31,11 +35,10 @@ export default function AppsPage({ service }) {
               >
                 <div className="site-card-media">
                   {project.cover && (
-                    <img
-                      src={project.cover.thumb}
+                    <Picture
+                      image={project.cover}
+                      sizes={COVER_SIZES}
                       alt={`Capa do aplicativo ${project.name}`}
-                      loading="lazy"
-                      decoding="async"
                     />
                   )}
                 </div>

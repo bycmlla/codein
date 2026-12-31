@@ -1,11 +1,14 @@
 /*
  * Portfólio de aplicativos. Imagens originais em src/assets/Apps/<pasta>;
  * rode `py scripts/optimize_site_images.py` para gerar as versões WebP.
- * Os vídeos são carregados apenas quando o visitante inicia a reprodução.
+ * Os vídeos são carregados apenas quando o visitante inicia a reprodução. São cópias
+ * comprimidas dos originais; para trocar um deles:
+ *   ffmpeg -i <original> -vf "scale='min(720,iw)':-2" -c:v libx264 -crf 28 -pix_fmt yuv420p \
+ *     -c:a copy -movflags +faststart src/assets/apps-web/<pasta>/video.mp4
  */
 import { collectImages } from './projectImages.js'
-import psyRpgVideo from '../assets/Apps/PSYRPG/psyrpgvideo.mp4?url'
-import joanaliaVideo from '../assets/Apps/Joanalia/video.mp4?url'
+import psyRpgVideo from '../assets/apps-web/PSYRPG/video.mp4?url'
+import joanaliaVideo from '../assets/apps-web/Joanalia/video.mp4?url'
 
 const appProjectList = [
   {
@@ -56,7 +59,7 @@ const appProjectList = [
   },
 ]
 
-const files = import.meta.glob('../assets/apps-web/**/*.webp', {
+const files = import.meta.glob('../assets/apps-web/**/*.{webp,avif}', {
   eager: true,
   query: '?url',
   import: 'default',

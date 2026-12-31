@@ -46,7 +46,7 @@ export default function YouTubeVideo({ id, title, poster }) {
           onClick={() => setPlaying(true)}
           aria-label={`Assistir ao vídeo: ${title}`}
         >
-          <img src={poster} alt="" />
+          <img src={poster} alt="" decoding="async" />
           <span className="yt-play-label">
             <YouTubeMark />
             Assistir ao vídeo

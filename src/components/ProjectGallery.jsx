@@ -8,7 +8,7 @@ import './ProjectGallery.css'
  * Props:
  *   name     — nome do projeto
  *   kind     — complemento usado nas descrições acessíveis ("do site", "do sistema")
- *   images   — [{ full, thumb, name }], na ordem de exibição
+ *   images   — ver src/data/projectImages.js, na ordem de exibição
  *   hasCover — a primeira imagem é a capa
  */
 
@@ -92,7 +92,10 @@ export function Lightbox({ name, images, index, label, onChange, onClose }) {
         tabIndex={isTall ? 0 : undefined}
         aria-label={isTall ? 'Imagem ampliada — role para ver a página inteira' : undefined}
       >
-        <img key={img.full} src={img.full} alt={label(index)} onLoad={onImageLoad} />
+        <picture key={img.full} style={{ display: 'contents' }}>
+          {img.avif && <source type="image/avif" srcSet={img.avif} />}
+          <img src={img.full} alt={label(index)} onLoad={onImageLoad} />
+        </picture>
         <figcaption className="lb-caption">
           {index + 1} / {total}
           {isTall && <span className="lb-scroll-hint"> · role para ver a página inteira</span>}

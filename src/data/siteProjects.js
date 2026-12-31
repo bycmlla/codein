@@ -64,11 +64,10 @@ const siteProjectList = [
 ]
 
 // Todas as versões otimizadas (WebP) — só URLs, nada é embutido no JS
-const files = import.meta.glob('../assets/sites-web/**/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
+const files = import.meta.glob(
+  ['../assets/sites-web/**/*.{webp,avif}', '!../assets/sites-web/GMAC/GMAC ERP/**'], // sem projeto
+  { eager: true, query: '?url', import: 'default' },
+)
 
 const BASE = '../assets/sites-web/'
 

@@ -29,17 +29,34 @@ export default function HeroVisual() {
 
     video.muted = true // exigido pelos navegadores para tocar sem clique
 
-    // Só toca enquanto está na tela, para não gastar bateria no resto da página.
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[entries.length - 1].isIntersecting) {
+    // Só toca com o vídeo na tela e a aba à frente, para não gastar bateria nem pesar na
+    // rolagem; e só depois de a página carregar, para não disputar a rede com ela.
+    let visible = false
+    let loaded = document.readyState === 'complete'
+    const update = () => {
+      if (loaded && visible && !document.hidden) {
         video.play().catch(() => {}) // bloqueado pelo navegador: fica a imagem
       } else {
         video.pause()
       }
-    }, { rootMargin: '200px' }) // começa a carregar um pouco antes de aparecer
+    }
+    const onLoad = () => {
+      loaded = true
+      update()
+    }
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting
+      update()
+    })
     observer.observe(video)
+    window.addEventListener('load', onLoad)
+    document.addEventListener('visibilitychange', update)
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('load', onLoad)
+      document.removeEventListener('visibilitychange', update)
+    }
   }, [])
 
   return (

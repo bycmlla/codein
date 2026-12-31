@@ -16,12 +16,14 @@ export function useReveal(ref) {
       })
     }, { threshold: 0.08 })
 
-    elements.forEach((element) => {
-      // O conteúdo permanece visível sem JavaScript ou sem suporte à animação.
-      if (element.getBoundingClientRect().top >= window.innerHeight) {
-        element.dataset.reveal = 'pending'
-        observer.observe(element)
-      }
+    // O conteúdo permanece visível sem JavaScript ou sem suporte à animação.
+    // Mede todos antes de alterar qualquer um: intercalar refaz o layout a cada elemento.
+    const below = elements.filter(
+      (element) => element.getBoundingClientRect().top >= window.innerHeight,
+    )
+    below.forEach((element) => {
+      element.dataset.reveal = 'pending'
+      observer.observe(element)
     })
 
     return () => {

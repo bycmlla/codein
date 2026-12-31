@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, useDocumentMeta } from '../router.jsx'
 import ServiceIcon from '../components/ServiceIcon.jsx'
+import { usePauseOffscreen } from '../components/usePauseOffscreen.js'
 import { useReveal } from '../components/useReveal.js'
 import { whatsappLink } from '../data/contact.js'
 import automationImage from '../assets/automation-flow.webp'
@@ -59,6 +60,14 @@ const benefits = [
   { icon: 'clock', text: 'Possibilidade de operações automatizadas 24 horas por dia' },
 ]
 
+/** Linhas do fluxo por onde passa a luz, sobre a imagem da apresentação */
+const flows = [
+  'M411 296H465Q513 296 513 345V365Q513 415 563 415H600',
+  'M411 634H465Q513 634 513 583V567Q513 518 563 518H600',
+  'M1057 415H1105Q1155 415 1155 365V346Q1155 296 1206 296H1238',
+  'M1057 518H1105Q1155 518 1155 567V583Q1155 634 1206 634H1238',
+]
+
 function ContactButton({ children }) {
   return (
     <a className="btn btn-primary auto-contact" href={CONTACT} target="_blank" rel="noopener noreferrer">
@@ -71,6 +80,8 @@ function ContactButton({ children }) {
 export default function AutomationsPage({ service }) {
   const pageRef = useRef(null)
   const titleRef = useRef(null)
+  const visualRef = useRef(null)
+  usePauseOffscreen(visualRef)
   useDocumentMeta(service.seoTitle, service.seoDescription)
 
   useEffect(() => {
@@ -112,7 +123,7 @@ export default function AutomationsPage({ service }) {
             <ContactButton>Solicitar uma solução personalizada</ContactButton>
           </div>
 
-          <div className="auto-visual">
+          <div className="auto-visual" ref={visualRef}>
             <div className="auto-visual-stage">
               <img
                 src={automationImage}
@@ -125,10 +136,14 @@ export default function AutomationsPage({ service }) {
                 decoding="async"
               />
               <svg className="auto-flow" viewBox="0 0 1672 941" fill="none" aria-hidden="true">
-                <path pathLength="1" d="M411 296H465Q513 296 513 345V365Q513 415 563 415H600" />
-                <path pathLength="1" d="M411 634H465Q513 634 513 583V567Q513 518 563 518H600" />
-                <path pathLength="1" d="M1057 415H1105Q1155 415 1155 365V346Q1155 296 1206 296H1238" />
-                <path pathLength="1" d="M1057 518H1105Q1155 518 1155 567V583Q1155 634 1206 634H1238" />
+                {/* o brilho são traços mais largos por baixo; um filtro seria refeito a cada quadro */}
+                {['glow', 'halo', 'line'].map((layer) => (
+                  <g className={`auto-flow-${layer}`} key={layer}>
+                    {flows.map((d) => (
+                      <path pathLength="1" d={d} key={d} />
+                    ))}
+                  </g>
+                ))}
               </svg>
             </div>
           </div>

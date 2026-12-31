@@ -102,7 +102,7 @@ const systemProjectList = [
 ]
 
 // Versões otimizadas (WebP) — só URLs, nada é embutido no JS
-const files = import.meta.glob('../assets/sistemas-web/**/*.webp', {
+const files = import.meta.glob('../assets/sistemas-web/**/*.{webp,avif}', {
   eager: true,
   query: '?url',
   import: 'default',

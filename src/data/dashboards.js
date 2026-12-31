@@ -11,6 +11,8 @@
  *   powerBiUrl — link de "Publicar na Web" do Power BI, que abre sem login
  *                (com &pageName=<id> no fim, o relatório abre em uma página específica)
  */
+import { indexImages } from './projectImages.js'
+
 const dashboardList = [
   {
     id: 1,
@@ -158,19 +160,17 @@ const dashboardList = [
 ]
 
 // Versões otimizadas (WebP) — só URLs, nada é embutido no JS
-const files = import.meta.glob('../assets/dashboards-web/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
+// (a versão grande de cada um não é usada no site e fica de fora)
+const files = import.meta.glob(
+  ['../assets/dashboards-web/*.*.webp', '!../assets/dashboards-web/dashboard {2,3}.*'], // fora da lista
+  { eager: true, query: '?url', import: 'default' },
+)
 
-function findCapa(imagem) {
-  const full = files[`../assets/dashboards-web/${imagem}.webp`]
-  const thumb = files[`../assets/dashboards-web/${imagem}.thumb.webp`]
-  return full ? { full, thumb: thumb ?? full } : null
-}
+const capas = new Map(
+  indexImages(files, '../assets/dashboards-web/').map((image) => [image.name, image]),
+)
 
-export const dashboards = dashboardList.map((d) => ({ ...d, capa: findCapa(d.imagem) }))
+export const dashboards = dashboardList.map((d) => ({ ...d, capa: capas.get(d.imagem) ?? null }))
 
 export const findDashboard = (slug) => dashboards.find((d) => d.slug === slug)
 

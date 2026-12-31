@@ -78,9 +78,6 @@
   position: relative;
   width: 120%;
   margin-left: -10%;
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
-    linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
-  mask-composite: intersect;
   animation: auto-float 7s ease-in-out infinite alternate;
 }
 
@@ -88,7 +85,13 @@
   display: block;
   width: 100%;
   height: auto;
-  mix-blend-mode: lighten;
+  /* só na imagem, que não muda: em volta do fluxo animado, seria refeita a cada quadro */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .auto-flow {
@@ -100,7 +103,19 @@
   stroke-width: 4;
   stroke-linecap: round;
   stroke-dasharray: 0.035 0.965;
-  filter: drop-shadow(0 0 5px var(--primary-light));
+  will-change: transform; /* camada própria: redesenhar o fluxo não redesenha a imagem */
+}
+
+.auto-flow-glow {
+  stroke: var(--primary-light);
+  stroke-width: 18;
+  stroke-opacity: 0.16;
+}
+
+.auto-flow-halo {
+  stroke: var(--primary-light);
+  stroke-width: 10;
+  stroke-opacity: 0.35;
 }
 
 .auto-flow path {
@@ -109,6 +124,13 @@
 
 .auto-flow path:nth-child(even) {
   animation-delay: -2.25s;
+}
+
+/* Fora da tela, tudo para */
+.auto-visual[data-paused]::before,
+.auto-visual[data-paused] .auto-visual-stage,
+.auto-visual[data-paused] .auto-flow path {
+  animation-play-state: paused;
 }
 
 .auto-solutions {

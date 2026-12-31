@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { closeOverlay, useDocumentMeta } from '../router.jsx'
+import Picture from './Picture.jsx'
 import { Lightbox, useImageLabel } from './ProjectGallery.jsx'
 import QuoteLink from './QuoteLink.jsx'
 import YouTubeVideo, { YouTubeMark } from './YouTubeVideo.jsx'
@@ -15,6 +16,10 @@ import './ProjectModal.css'
  *   project — item de siteProjects, systemProjects ou appProjects
  */
 
+/** Espaço das imagens no modal (ProjectModal.css), para o navegador escolher o tamanho */
+const MAIN_SIZES = '(max-width: 900px) calc(100vw - 64px), 540px'
+const GRID_SIZES = '(max-width: 900px) calc(50vw - 38px), 264px'
+
 const kinds = {
   sites: { service: 'Desenvolvimento de Sites', of: 'do site' },
   sistemas: {
@@ -26,11 +31,12 @@ const kinds = {
     service: 'Desenvolvimento de Aplicativos',
     of: 'do aplicativo',
     cta: 'Solicitar orçamento',
+    gridSizes: '(max-width: 900px) 30vw, 172px', // três colunas
   },
 }
 
 export default function ProjectModal({ kind, project }) {
-  const { service, of, cta } = kinds[kind]
+  const { service, of, cta, gridSizes = GRID_SIZES } = kinds[kind]
   const { images, tags, features, video, youtube, url } = project
   const name = project.shortName ?? project.name
   // O vídeo do YouTube ocupa o lugar da imagem principal
@@ -170,7 +176,7 @@ export default function ProjectModal({ kind, project }) {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <img src={youtube.playlist.image} alt="" />
+                        <img src={youtube.playlist.image} alt="" loading="lazy" decoding="async" />
                         <span className="pm-playlist-label">
                           <YouTubeMark />
                           <span>
@@ -180,18 +186,31 @@ export default function ProjectModal({ kind, project }) {
                       </a>
                     </li>
                   )}
-                  {images.map((img, i) => (
-                    <li key={img.full} className={i === 0 && hasMainImage ? 'pm-main' : undefined}>
-                      <button
-                        type="button"
-                        className="pm-shot"
-                        onClick={() => setZoomed(i)}
-                        aria-label={`Ampliar: ${label(i)}`}
-                      >
-                        <img src={i === 0 && hasMainImage ? img.full : img.thumb} alt="" />
-                      </button>
-                    </li>
-                  ))}
+                  {images.map((img, i) => {
+                    const isMain = i === 0 && hasMainImage
+                    return (
+                      <li key={img.full} className={isMain ? 'pm-main' : undefined}>
+                        <button
+                          type="button"
+                          className="pm-shot"
+                          onClick={() => setZoomed(i)}
+                          aria-label={`Ampliar: ${label(i)}`}
+                        >
+                          {isMain ? (
+                            <Picture
+                              image={img}
+                              sizes={MAIN_SIZES}
+                              loading="eager"
+                              fetchPriority="high"
+                              style={{ aspectRatio: img.ratio }} // guarda o lugar até ela carregar
+                            />
+                          ) : (
+                            <Picture image={img} sizes={gridSizes} />
+                          )}
+                        </button>
+                      </li>
+                    )
+                  })}
                 </ul>
               ) : (
                 <p className="pm-text">As imagens deste projeto ainda não foram adicionadas.</p>
@@ -205,7 +224,7 @@ export default function ProjectModal({ kind, project }) {
                     controls
                     playsInline
                     preload="none"
-                    poster={project.gallery[0]?.full ?? project.cover?.full}
+                    poster={(project.gallery[0] ?? project.cover)?.thumb}
                     aria-label={`Demonstração ${of} ${name}`}
                   >
                     <source src={video} type="video/mp4" />
